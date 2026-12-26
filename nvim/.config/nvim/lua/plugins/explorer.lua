@@ -29,6 +29,10 @@ return {
         bind_to_cwd = false,
         follow_current_file = { enabled = true },
         group_empty_dirs = true, -- Collapses nested Java packages
+        -- "deep" groups single-child dirs while scanning. The default "shallow" mode
+        -- regroups by re-inserting existing nodes, which crashes nui.nvim's set_nodes
+        -- ("nui/tree/init.lua:494: attempt to index local 'node'") on later refreshes.
+        scan_mode = "deep",
         filtered_items = {
           visible = true,
           hide_dotfiles = false,
